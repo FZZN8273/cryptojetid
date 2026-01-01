@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Jet Indonesia - Komunitas Crypto & Ekonomi Generasi Muda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary: #00d09c;
+            --primary-dark: #00b386;
+            --primary-light: #00e6b3;
+            --secondary: #1a73e8;
+            --accent: #ff6b35;
+            --dark-bg: #0a0f1c;
+            --darker-bg: #070a13;
+            --card-bg: #121a2b;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border: #2d3748;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --transition: all 0.3s ease;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient: linear-gradient(135deg, #00d09c, #1a73e8);
+        }
+        
+        .light-mode {
+            --dark-bg: #ffffff;
+            --darker-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --border: #cbd5e1;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --gradient: linear-gradient(135deg, #00d09c, #1a73e8);
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.7rem;
+        }
+        
+        p {
+            margin-bottom: 20px;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--primary-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: 0 4px 12px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 208, 156, 0.1);
+        }
+        
+        .btn-large {
+            padding: 18px 36px;
+            font-size: 1.2rem;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #005f8b);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #ff8c42);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #6b46c1, #9f7aea);
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: rgba(0, 208, 156, 0.15);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 208, 156, 0.3);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(7, 10, 19, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .light-mode header {
+            background-color: rgba(248, 250, 252, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            height: 65px;
+            width: 65px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        
+        .logo-sub {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 0;
+            position: relative;
+            font-size: 1rem;
+        }
+        
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover:after,
+        .nav-menu a.active:after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-btn {
+            background: linear-gradient(135deg, #6b46c1, #9f7aea);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(107, 70, 193, 0.3);
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        .light-mode .theme-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom right, var(--darker-bg), var(--dark-bg));
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 208, 156, 0.1) 0%, transparent 50%);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+        }
+        
+        .hero-highlight {
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .hero-highlight:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 80px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode .stats {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Dashboard Section */
+        .dashboard {
+            padding: 40px 0;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .dashboard-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .light-mode .dashboard-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(0, 208, 156, 0.3);
+        }
+        
+        .dashboard-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 208, 156, 0.1);
+        }
+        
+        .dashboard-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .dashboard-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+        
+        .light-mode .about-content {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .about-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 6px 0 0 6px;
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* Background/History Section */
+        .history-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .history-timeline:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--gradient);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 208, 156, 0.3);
+        }
+        
+        .timeline-content {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .light-mode .timeline-content {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .light-mode .benefit-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .benefit-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* News Section */
+        .news-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode .news-container {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .news-header {
+            background: var(--gradient);
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .news-header h3 {
+            margin: 0;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .news-item {
+            padding: 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        
+        .news-item:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        
+        .light-mode .news-item:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .news-date {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .news-author {
+            color: var(--primary);
+            font-weight: 600;
+            background: rgba(0, 208, 156, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        
+        .news-summary {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Discussion Section */
+        .discussion-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode .discussion-container {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .discussion-points {
+            list-style-type: none;
+        }
+        
+        .discussion-points li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        .discussion-points li:before {
+            content: "💬";
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+        
+        /* Why Different Section */
+        .difference-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .difference-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: var(--transition);
+        }
+        
+        .light-mode .difference-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .difference-card:hover {
+            transform: translateX(10px);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .difference-icon {
+            color: var(--accent);
+            font-size: 2rem;
+            margin-top: 5px;
+        }
+        
+        /* Testimonial Section */
+        .testimonials {
+            background: linear-gradient(to bottom right, var(--darker-bg), var(--dark-bg));
+            padding: 80px 0;
+        }
+        
+        .light-mode .testimonials {
+            background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+        }
+        
+        .testimonial-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 20px 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .light-mode .testimonial-slider::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-slider::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+        
+        .testimonial-card {
+            flex: 0 0 auto;
+            width: 280px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode .testimonial-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+        
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Join CTA Section */
+        .cta {
+            text-align: center;
+            background: linear-gradient(to bottom right, var(--darker-bg), var(--dark-bg));
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .light-mode .cta {
+            background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+        }
+        
+        .cta:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(26, 115, 232, 0.1) 0%, transparent 50%);
+        }
+        
+        .cta h2 {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            font-size: 2.5rem;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+        
+        .trust-reasons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .trust-reason {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 208, 156, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .light-mode .trust-reason {
+            background: rgba(0, 0, 0, 0.03);
+        }
+        
+        .trust-reason i {
+            color: var(--primary);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 50px 0;
+        }
+        
+        .note {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode footer {
+            background-color: #f8fafc;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0 40px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .disclaimer {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            line-height: 1.6;
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        /* Admin Login (Hidden by default) */
+        .admin-login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-login.active {
+            display: flex;
+        }
+        
+        .login-container {
+            background-color: var(--darker-bg);
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode .login-container {
+            background-color: #f8fafc;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1.3rem;
+            text-align: center;
+            letter-spacing: 5px;
+            transition: var(--transition);
+        }
+        
+        .login-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 208, 156, 0.1);
+        }
+        
+        .login-error {
+            color: var(--danger);
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: var(--darker-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .light-mode .admin-container {
+            background-color: #f8fafc;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .admin-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .admin-close:hover {
+            color: var(--primary);
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .admin-tab.active {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .admin-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+        }
+        
+        .light-mode .admin-tab:hover:not(.active) {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .admin-tab-content {
+            display: none;
+        }
+        
+        .admin-tab-content.active {
+            display: block;
+        }
+        
+        .admin-form {
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-input, .form-textarea, .form-file {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-file:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 208, 156, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-file {
+            cursor: pointer;
+        }
+        
+        .file-preview {
+            margin-top: 10px;
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        
+        .admin-news-list, .admin-testimonials-list {
+            margin-top: 30px;
+        }
+        
+        .admin-news-item, .admin-testimonial-item {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .admin-news-header, .admin-testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .admin-news-actions, .admin-testimonial-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .news-preview-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        /* Logo Upload */
+        .logo-upload {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .logo-preview {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            margin: 15px 0;
+            background-color: var(--card-bg);
+        }
+        
+        .logo-upload-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .nav-menu {
+                gap: 15px;
+            }
+            
+            .nav-menu a {
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-actions {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--darker-bg);
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+                display: none;
+            }
+            
+            .light-mode .mobile-menu {
+                background-color: #f8fafc;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+            
+            .mobile-menu ul {
+                list-style: none;
+            }
+            
+            .mobile-menu li {
+                margin-bottom: 15px;
+            }
+            
+            .mobile-menu a {
+                display: block;
+                padding: 12px 0;
+                font-size: 1.1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            
+            .light-mode .mobile-menu a {
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+            
+            .mobile-menu .admin-btn {
+                margin-top: 20px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            .hero {
+                padding: 80px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .benefits-grid, .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .about-content, .discussion-container, .news-container {
+                padding: 30px 20px;
+            }
+            
+            .admin-container {
+                padding: 25px 20px;
+                margin: 20px auto;
+            }
+            
+            .stats {
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .logo-img {
+                height: 55px;
+                width: 55px;
+            }
+            
+            .logo-main {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 60px 0 40px;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .admin-news-header, .admin-testimonial-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .admin-news-actions, .admin-testimonial-actions {
+                align-self: flex-end;
+            }
+            
+            .trust-reasons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+        
+        .notification.warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--border);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Notifikasi -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Operasi berhasil!</span>
+    </div>
+
+    <!-- Admin Login (Hidden by default, hanya muncul saat tombol admin diklik) -->
+    <div class="admin-login" id="adminLogin">
+        <div class="login-container">
+            <h2><i class="fas fa-lock"></i> Akses Admin</h2>
+            <p>Masukkan kode akses untuk masuk ke panel admin:</p>
+            <input type="password" class="login-input" id="adminCode" maxlength="2" placeholder="00">
+            <button class="btn" id="loginBtn">Masuk</button>
+            <p class="login-error" id="loginError">Kode salah! Coba lagi.</p>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary);">Untuk keluar dari mode admin, refresh halaman.</p>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2><i class="fas fa-cogs"></i> Panel Admin Crypto Jet ID</h2>
+                <button class="admin-close" id="adminClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="news">Berita</button>
+                <button class="admin-tab" data-tab="testimonials">Testimoni</button>
+                <button class="admin-tab" data-tab="logo">Logo Website</button>
+            </div>
+            
+            <!-- Tab Berita -->
+            <div class="admin-tab-content active" id="newsTab">
+                <div class="admin-form">
+                    <h3>Tambah Berita Baru</h3>
+                    <form id="newsForm">
+                        <div class="form-group">
+                            <label class="form-label" for="newsTitle">Judul Berita</label>
+                            <input type="text" class="form-input" id="newsTitle" placeholder="Masukkan judul berita" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="newsImageFile">Gambar Berita</label>
+                            <input type="file" class="form-file" id="newsImageFile" accept="image/*">
+                            <small style="color: var(--text-secondary);">Unggah gambar untuk berita (max 2MB, format: JPG, PNG, GIF)</small>
+                            <div id="newsImagePreview"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="newsSummary">Ringkasan Berita</label>
+                            <textarea class="form-textarea" id="newsSummary" placeholder="Masukkan ringkasan berita" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Tambah Berita
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetNewsForm">
+                                <i class="fas fa-redo"></i> Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="admin-news-list">
+                    <h3>Berita Terpublikasi</h3>
+                    <p id="newsCount">Memuat berita...</p>
+                    <div id="adminNewsList">
+                        <!-- Daftar berita akan dimuat di sini oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Testimoni -->
+            <div class="admin-tab-content" id="testimonialsTab">
+                <div class="admin-form">
+                    <h3>Tambah Testimoni Baru</h3>
+                    <form id="testimonialForm">
+                        <div class="form-group">
+                            <label class="form-label" for="testimonialName">Nama</label>
+                            <input type="text" class="form-input" id="testimonialName" placeholder="Masukkan nama" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="testimonialRole">Peran</label>
+                            <input type="text" class="form-input" id="testimonialRole" placeholder="Contoh: Pelajar, Guru, Karyawan" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="testimonialText">Testimoni</label>
+                            <textarea class="form-textarea" id="testimonialText" placeholder="Masukkan testimoni" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Tambah Testimoni
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetTestimonialForm">
+                                <i class="fas fa-redo"></i> Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="admin-testimonials-list">
+                    <h3>Testimoni Terpublikasi</h3>
+                    <p id="testimonialsCount">Memuat testimoni...</p>
+                    <div id="adminTestimonialsList">
+                        <!-- Daftar testimoni akan dimuat di sini oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Logo -->
+            <div class="admin-tab-content" id="logoTab">
+                <div class="logo-upload">
+                    <h3>Ubah Logo Website</h3>
+                    <div class="form-group">
+                        <label class="form-label" for="logoFile">Logo Baru</label>
+                        <input type="file" class="form-file" id="logoFile" accept="image/*">
+                        <small style="color: var(--text-secondary);">Unggah logo baru untuk website (format: JPG, PNG, SVG)</small>
+                    </div>
+                    
+                    <div class="logo-preview-container">
+                        <p class="form-label">Logo Saat Ini:</p>
+                        <img id="logoPreview" class="logo-preview" src="" alt="Pratinjau Logo">
+                    </div>
+                    
+                    <div class="logo-upload-actions">
+                        <button class="btn btn-success" id="saveLogo">
+                            <i class="fas fa-save"></i> Simpan Logo
+                        </button>
+                        <button class="btn btn-secondary" id="resetLogo">
+                            <i class="fas fa-undo"></i> Reset ke Default
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img id="siteLogo" class="logo-img" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjUiIGhlaWdodD0iNjUiIHZpZXdCb3g9IjAgMCA2NSA2NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIzMi41IiBjeT0iMzIuNSIgcj0iMjYiIGZpbGw9IiMwMGQwOWMiLz48cGF0aCBkPSJNMjAgNDBMMzUgNDBMMzUgNDVMMjAgNDVaIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTI1IDIwTDM1IDMwTDI1IDQwTDI1IDM1TDMwIDMwTDI1IDI1TDI1IDIwWiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==" alt="Crypto Jet ID Logo">
+                <div class="logo-text">
+                    <div class="logo-main">Crypto Jet ID</div>
+                    <div class="logo-sub">Komunitas Crypto & Ekonomi</div>
+                </div>
+            </a>
+            
+            <!-- Navigasi Utama -->
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Beranda</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#history">Sejarah</a></li>
+                    <li><a href="#news">Berita</a></li>
+                    <li><a href="#join">Gabung</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Aksi di Kanan Atas -->
+            <div class="nav-actions">
+                <button class="admin-btn" id="adminAccessBtn">
+                    <i class="fas fa-user-shield"></i> Admin
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#home" class="active">Beranda</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#history">Sejarah</a></li>
+                <li><a href="#news">Berita</a></li>
+                <li><a href="#join">Gabung</a></li>
+                <li>
+                    <button class="admin-btn" id="mobileAdminBtn" style="width: 100%;">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </button>
+                </li>
+                <li>
+                    <button class="theme-toggle" id="mobileThemeToggle" style="width: 100%;">
+                        <i class="fas fa-moon"></i> Toggle Tema
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="tag float"><i class="fas fa-bolt"></i> Update Crypto & Ekonomi Setiap Hari</div>
+            <h1 class="fade-in">Komunitas Crypto & Ekonomi untuk <span class="hero-highlight">Generasi Muda</span></h1>
+            <p class="hero-subtitle fade-in">
+                <span class="hero-highlight">Crypto Jet Indonesia</span> hadir untuk menyadarkan dan membangun kesadaran generasi muda akan pentingnya investasi sejak dini di tengah perubahan ekonomi dan teknologi yang cepat.
+            </p>
+            
+            <div class="hero-buttons fade-in">
+                <a href="#join" class="btn btn-large btn-accent">
+                    <i class="fas fa-rocket"></i> Gabung Sekarang
+                </a>
+                <a href="#dashboard" class="btn btn-large btn-secondary">
+                    <i class="fas fa-chart-line"></i> Lihat Dashboard
+                </a>
+            </div>
+            
+            <div class="stats fade-in">
+                <div class="stat-item">
+                    <div class="stat-number" id="membersCount">100+</div>
+                    <div class="stat-label">Anggota Aktif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="newsCountDisplay">40+</div>
+                    <div class="stat-label">News Harian</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Diskusi Real-Time</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Gratis & Terbuka</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <h2>Dashboard Komunitas</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: var(--text-secondary); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Akses cepat ke semua fitur utama komunitas Crypto Jet Indonesia. Temukan informasi, berita terbaru, dan bergabung dengan komunitas aktif kami.
+            </p>
+            
+            <div class="dashboard-cards">
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Lihat Berita Terbaru</h3>
+                    <p>Akses update berita crypto dan ekonomi global terkini setiap hari. Informasi ringkas dan langsung ke inti untuk membantu Anda tetap update dengan perkembangan market.</p>
+                    <a href="#news" class="btn btn-secondary" style="margin-top: auto; align-self: flex-start;">
+                        <i class="fas fa-arrow-right"></i> Lihat Berita
+                    </a>
+                </div>
+                
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Sejarah Komunitas</h3>
+                    <p>Pelajari latar belakang dan sejarah berdirinya Crypto Jet Indonesia. Dari awal berdiri hingga menjadi komunitas crypto dan ekonomi terbesar untuk generasi muda.</p>
+                    <a href="#history" class="btn btn-secondary" style="margin-top: auto; align-self: flex-start;">
+                        <i class="fas fa-arrow-right"></i> Lihat Sejarah
+                    </a>
+                </div>
+                
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Bergabung dengan Komunitas</h3>
+                    <p>Gabung dengan ratusan anggota lainnya yang sudah mendapatkan informasi crypto & ekonomi terkini setiap hari. Gratis, tanpa paksaan, keluar kapan saja.</p>
+                    <a href="#join" class="btn btn-accent" style="margin-top: auto; align-self: flex-start;">
+                        <i class="fas fa-rocket"></i> Gabung Sekarang
+                    </a>
+                </div>
+                
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Market Update & Diskusi</h3>
+                    <p>Ikuti diskusi real-time tentang pergerakan market, sharing sentimen, dan opini komunitas. Tempat bertanya tanpa takut dianggap bodoh atau tertinggal.</p>
+                    <a href="#discussion" class="btn btn-secondary" style="margin-top: auto; align-self: flex-start;">
+                        <i class="fas fa-arrow-right"></i> Lihat Diskusi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>Tentang Crypto Jet Indonesia</h2>
+            <div class="about-content fade-in">
+                <p><span class="highlight">Crypto Jet Indonesia</span> adalah komunitas crypto & ekonomi yang fokus pada informasi dan update terkini. Kami hadir untuk membangun kesadaran generasi muda tentang pentingnya investasi sejak dini di tengah perubahan ekonomi dan teknologi yang cepat.</p>
+                
+                <p>Banyak anak muda hari ini hidup di era serba cepat: tren datang dan pergi, uang mudah keluar, tapi literasi keuangan masih rendah. Investasi sering dianggap rumit, menakutkan, atau hanya untuk orang kaya, sementara kenyataannya justru menjadi kebutuhan penting untuk bertahan di masa depan.</p>
+                
+                <p>Kami <span class="highlight">bukan grup edukasi atau kelas</span>, tapi ruang untuk diskusi santai, berbagi info cepat, dan update market. Di sini tidak ada toxic, tidak pamer cuan, dan tidak jualan kelas. Kami ingin mematahkan pola pikir "cepat kaya" dan menggantinya dengan pemahaman bahwa investasi adalah proses, bukan jalan pintas.</p>
+                
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <h4><i class="fas fa-bullseye" style="color: var(--primary);"></i> Misi Kami</h4>
+                        <p style="color: var(--text-secondary);">Menyadarkan dan membangun kesadaran generasi muda akan pentingnya investasi sejak dini.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <h4><i class="fas fa-eye" style="color: var(--primary);"></i> Visi Kami</h4>
+                        <p style="color: var(--text-secondary);">Menjadi komunitas crypto & ekonomi terdepan untuk generasi muda Indonesia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history">
+        <div class="container">
+            <h2>Sejarah & Latar Belakang</h2>
+            <p style="text-align: center; margin-bottom: 50px; color: var(--text-secondary); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Perjalanan Crypto Jet Indonesia dari awal berdiri hingga menjadi komunitas crypto dan ekonomi terbesar untuk generasi muda.
+            </p>
+            
+            <div class="history-timeline fade-in">
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h4>Ide Awal & Persiapan</h4>
+                        <p>Latar belakang pendirian Crypto Jet Indonesia dimulai dari pengamatan terhadap rendahnya literasi keuangan dan investasi di kalangan generasi muda. Founder melihat kebutuhan akan komunitas yang fokus pada informasi dan update, bukan sekadar edukasi.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h4>Pendirian Komunitas <span class="badge">Pertengahan 2025</span></h4>
+                        <p>Crypto Jet Indonesia resmi didirikan di pertengahan tahun 2025 dengan visi menyadarkan generasi muda akan pentingnya investasi sejak dini. Komunitas mulai dengan grup WhatsApp kecil yang cepat berkembang karena informasi yang relevan dan diskusi yang sehat.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h4>Ekspansi ke Platform Lain</h4>
+                        <p>Melihat antusiasme yang tinggi, komunitas berekspansi ke Telegram dan membangun website sebagai pusat informasi. Sistem news harian mulai diterapkan untuk memberikan update reguler kepada anggota.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h4>Pertumbuhan Pesat</h4>
+                        <p>Dalam waktu singkat, anggota komunitas berkembang pesat mencapai lebih dari 100 anggota aktif. Komunitas dikenal sebagai tempat diskusi market yang sehat, bebas dari janji profit dan toxic behavior.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">Sekarang</div>
+                    <div class="timeline-content">
+                        <h4>Komunitas yang Solid</h4>
+                        <p>Crypto Jet Indonesia kini menjadi komunitas crypto dan ekonomi terdepan untuk generasi muda dengan sistem informasi yang terstruktur, diskusi yang berbobot, dan anggota yang saling mendukung dalam perjalanan investasi mereka.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <h2>Manfaat Bergabung</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">📰</div>
+                    <h3>News Crypto Harian (Gratis)</h3>
+                    <p>Update berita crypto & ekonomi global setiap hari, langsung ke grup. Ringkas, padat, dan langsung ke intinya.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🌍</div>
+                    <h3>Update Ekonomi Global</h3>
+                    <p>Info kebijakan bank sentral, data ekonomi penting, dan sentimen pasar yang mempengaruhi crypto.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Diskusi Market Real-Time</h3>
+                    <p>Diskusi pergerakan market, sharing sentimen, dan opini komunitas. Bebas tanya tanpa takut dianggap bodoh.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Info Cepat & Ringkas</h3>
+                    <p>Informasi penting yang disampaikan dengan cepat dan ringkas. Tidak bertele-tele, langsung ke inti.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Komunitas Aktif</h3>
+                    <p>Komunitas yang hidup dengan anggota yang saling membantu. Bukan grup sepi atau spam.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🚫</div>
+                    <h3>Tanpa Janji Profit</h3>
+                    <p>Kami tidak menjanjikan profit atau cuan instan. Fokus kami adalah informasi, bukan prediksi harga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <div class="container">
+            <h2>Berita Crypto & Ekonomi Terbaru</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--text-secondary);">News dibagikan setiap hari di komunitas. Penulis: <span class="highlight">Crypto Jet ID</span></p>
+            
+            <div class="news-container fade-in">
+                <div class="news-header">
+                    <h3><i class="fas fa-newspaper"></i> News Update Hari Ini</h3>
+                </div>
+                
+                <div id="newsList">
+                    <!-- Berita akan dimuat di sini oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discussion Section -->
+    <section id="discussion">
+        <div class="container">
+            <h2>Diskusi Market Bareng Generasi Muda</h2>
+            <div class="discussion-container fade-in">
+                <p>Di Crypto Jet Indonesia, diskusi market berjalan santai tapi berbobot. Kita bahas:</p>
+                <ul class="discussion-points">
+                    <li><strong>Pergerakan market</strong> - Apa yang sedang terjadi dan kenapa bisa terjadi</li>
+                    <li><strong>Sharing sentimen</strong> - Bagaimana perasaan komunitas tentang kondisi pasar</li>
+                    <li><strong>Opini komunitas</strong> - Pendapat dari berbagai perspektif anggota</li>
+                    <li><strong>Tanya jawab</strong> - Bebas bertanya tentang market tanpa takut dihakimi</li>
+                </ul>
+                <p style="margin-top: 25px; font-style: italic;">"Diskusi kami <strong>bukan analisis teknis mendalam</strong>, tapi lebih pada pemahaman konteks dan berbagi informasi yang relevan. Kami percaya bahwa dengan informasi yang tepat, setiap orang bisa mengambil keputusan yang lebih baik."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Apa Kata Anggota Kami?</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: var(--text-secondary); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Pengalaman nyata dari anggota komunitas yang telah merasakan manfaat bergabung dengan Crypto Jet Indonesia.
+            </p>
+            
+            <div class="testimonial-slider fade-in" id="testimonialSlider">
+                <!-- Testimoni akan dimuat di sini oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Different Section -->
+    <section id="difference">
+        <div class="container">
+            <h2>Kenapa Crypto Jet Indonesia Beda?</h2>
+            <div class="difference-container">
+                <div class="difference-card fade-in">
+                    <div class="difference-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div>
+                        <h4>Bukan Grup Sepi</h4>
+                        <p>Komunitas kami aktif 24/7 dengan diskusi yang hidup. Tidak perlu nunggu berjam-jam untuk dapat respon. Setiap pertanyaan akan dijawab dengan cepat oleh admin atau anggota lain.</p>
+                    </div>
+                </div>
+                
+                <div class="difference-card fade-in">
+                    <div class="difference-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div>
+                        <h4>Bukan Grup Spam</h4>
+                        <p>Kami menjaga kualitas diskusi. Tidak ada spam promosi, iklan, atau broadcast yang tidak penting. Informasi yang dibagikan selalu relevan dengan crypto dan ekonomi.</p>
+                    </div>
+                </div>
+                
+                <div class="difference-card fade-in">
+                    <div class="difference-icon">
+                        <i class="fas fa-store-slash"></i>
+                    </div>
+                    <div>
+                        <h4>Bukan Grup Jualan</h4>
+                        <p>Tidak ada yang jualan kelas, signal, atau robot trading. Murni informasi dan diskusi. Kami tidak mempromosikan produk atau jasa apapun.</p>
+                    </div>
+                </div>
+                
+                <div class="difference-card fade-in">
+                    <div class="difference-icon">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div>
+                        <h4>Bukan Grup Flexing</h4>
+                        <p>Tidak ada pamer cuan atau profit. Fokus pada informasi, bukan ego pribadi. Kami percaya investasi adalah perjalanan personal, bukan kompetisi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join CTA Section -->
+    <section class="cta" id="join">
+        <div class="container">
+            <h2>Siap Bergabung dengan Komunitas?</h2>
+            <p class="cta-subtitle fade-in">
+                Bergabunglah dengan <span class="hero-highlight">100+ anggota</span> lainnya yang sudah mendapatkan update crypto & ekonomi terkini setiap hari. Dapatkan informasi terpercaya, diskusi sehat, dan komunitas yang saling mendukung.
+            </p>
+            
+            <div class="trust-reasons fade-in">
+                <div class="trust-reason">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Gratis 100%</span>
+                </div>
+                <div class="trust-reason">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Keluar Kapan Saja</span>
+                </div>
+                <div class="trust-reason">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Tidak Ada Paksaan</span>
+                </div>
+                <div class="trust-reason">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Informasi Terpercaya</span>
+                </div>
+                <div class="trust-reason">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Komunitas Aktif 24/7</span>
+                </div>
+            </div>
+            
+            <div class="cta-buttons fade-in">
+                <a href="https://chat.whatsapp.com/J7l4AT2uTZu0lHfdipaWrn" class="btn btn-large btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Join WhatsApp Group
+                </a>
+                <a href="https://t.me/cryptojetindo" class="btn btn-large btn-telegram" target="_blank">
+                    <i class="fab fa-telegram"></i> Join Telegram Channel
+                </a>
+            </div>
+            
+            <div class="note fade-in">
+                <p><i class="fas fa-info-circle"></i> <strong>Kenapa Anda Harus Bergabung Sekarang?</strong></p>
+                <p style="margin-top: 10px;">1. Dapatkan informasi crypto & ekonomi terupdate setiap hari<br>
+                2. Diskusi market dengan komunitas yang sehat dan supportive<br>
+                3. Akses gratis tanpa biaya apapun, keluar kapan saja<br>
+                4. Belajar dari pengalaman anggota lain tanpa takut dihakimi</p>
+            </div>
+            
+            <div class="note fade-in" style="margin-top: 30px; font-size: 0.85rem; color: var(--text-secondary);">
+                <p><i class="fas fa-shield-alt"></i> <strong>Keamanan & Privasi:</strong> Data Anda aman bersama kami. Tidak ada spam, tidak ada jualan data, tidak ada iklan yang mengganggu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <a href="#" class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <img id="footerLogo" class="logo-img" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjUiIGhlaWdodD0iNjUiIHZpZXdCb3g9IjAgMCA2NSA2NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIzMi41IiBjeT0iMzIuNSIgcj0iMjYiIGZpbGw9IiMwMGQwOWMiLz48cGF0aCBkPSJNMjAgNDBMMzUgNDBMMzUgNDVMMjAgNDVaIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTI1IDIwTDM1IDMwTDI1IDQwTDI1IDM1TDMwIDMwTDI1IDI1TDI1IDIwWiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==" alt="Crypto Jet ID Logo" style="height: 65px;">
+                <div class="logo-text">
+                    <div class="logo-main">Crypto Jet ID</div>
+                    <div class="logo-sub">Komunitas Crypto & Ekonomi</div>
+                </div>
+            </a>
+            
+            <p style="max-width: 600px; margin: 0 auto 30px; color: var(--text-secondary);">
+                Crypto Jet Indonesia - Komunitas crypto & ekonomi untuk generasi muda yang fokus pada informasi, update market, dan diskusi sehat. Didirikan pertengahan 2025.
+            </p>
+            
+            <div class="footer-links">
+                <a href="https://wa.me/6285717891395" target="_blank"><i class="fas fa-user"></i> thisrasyidz (Admin)</a>
+                <a href="https://wa.me/6287817343826" target="_blank"><i class="fas fa-user"></i> fnzxx (Admin)</a>
+                <a href="#" id="footerAdminLink"><i class="fas fa-user-shield"></i> Admin Website</a>
+                <a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            </div>
+            
+            <p class="disclaimer">
+                <strong>Disclaimer Penting:</strong> Semua konten yang dibagikan di komunitas Crypto Jet Indonesia bersifat informatif dan edukatif, bukan merupakan ajakan untuk membeli/menjual aset crypto atau instrumen investasi lainnya. Setiap keputusan investasi adalah tanggung jawab masing-masing individu. Kami tidak menjanjikan keuntungan atau profit tertentu. Investasi mengandung risiko, termasuk risiko kehilangan sebagian atau seluruh modal yang diinvestasikan. Pastikan Anda memahami risiko sebelum melakukan investasi.
+            </p>
+            
+            <p class="copyright">
+                © 2025 Crypto Jet Indonesia. Didirikan pertengahan 2025.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Data awal untuk berita
+        let newsData = [
+            {
+                id: 1,
+                title: "Bitcoin ETF Aliran Masuk Meningkat Signifikan",
+                date: "Hari Ini • 10:30 WIB",
+                summary: "Data terbaru menunjukkan aliran masuk Bitcoin ETF mencapai level tertinggi dalam sebulan, menandakan sentimen positif institusi terhadap aset crypto.",
+                image: "",
+                author: "Crypto Jet ID"
+            },
+            {
+                id: 2,
+                title: "Bank Sentral Eropa Pertahankan Suku Bunga",
+                date: "Hari Ini • 09:15 WIB",
+                summary: "ECB memutuskan mempertahankan suku bunga saat ini, memberi sinyal hati-hati terhadap inflasi meski ekonomi menunjukkan pemulihan. Dampaknya terhadap crypto?",
+                image: "",
+                author: "Crypto Jet ID"
+            },
+            {
+                id: 3,
+                title: "Regulasi Crypto di Asia Tenggara Mulai Jelas",
+                date: "Kemarin • 16:45 WIB",
+                summary: "Beberapa negara ASEAN mulai merilis panduan regulasi crypto yang lebih jelas, memberikan kepastian bagi investor dan pelaku industri di wilayah tersebut.",
+                image: "",
+                author: "Crypto Jet ID"
+            }
+        ];
+
+        // Data awal untuk testimoni
+        let testimonialsData = [
+            {
+                id: 1,
+                name: "Agrieff",
+                role: "Pelajar",
+                text: "Sejak join Crypto Jet ID, saya jadi lebih paham perkembangan market. Info yang dibagikan selalu update dan relevan. Komunitasnya juga supportive banget!"
+            },
+            {
+                id: 2,
+                name: "El-Harry",
+                role: "Guru",
+                text: "Grup lain banyak yang janji profit, tapi di sini fokus ke informasi. Saya appreciate banget karena bisa belajar tanpa tekanan. Diskusinya juga sehat!"
+            },
+            {
+                id: 3,
+                name: "Salman",
+                role: "Pelajar",
+                text: "News hariannya sangat membantu untuk tetap update dengan perkembangan crypto dan ekonomi global. Tidak perlu cari-cari info ke mana-mana lagi."
+            }
+        ];
+
+        // Default logo (SVG encoded) - lebih besar
+        const defaultLogo = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjUiIGhlaWdodD0iNjUiIHZpZXdCb3g9IjAgMCA2NSA2NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIzMi41IiBjeT0iMzIuNSIgcj0iMjYiIGZpbGw9IiMwMGQwOWMiLz48cGF0aCBkPSJNMjAgNDBMMzUgNDBMMzUgNDVMMjAgNDVaIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTI1IDIwTDM1IDMwTDI1IDQwTDI1IDM1TDMwIDMwTDI1IDI1TDI1IDIwWiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==";
+
+        // DOM Elements
+        const adminLogin = document.getElementById('adminLogin');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminAccessBtn = document.getElementById('adminAccessBtn');
+        const mobileAdminBtn = document.getElementById('mobileAdminBtn');
+        const adminClose = document.getElementById('adminClose');
+        const adminCodeInput = document.getElementById('adminCode');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const newsForm = document.getElementById('newsForm');
+        const testimonialForm = document.getElementById('testimonialForm');
+        const newsList = document.getElementById('newsList');
+        const adminNewsList = document.getElementById('adminNewsList');
+        const adminTestimonialsList = document.getElementById('adminTestimonialsList');
+        const testimonialSlider = document.getElementById('testimonialSlider');
+        const newsCount = document.getElementById('newsCount');
+        const newsCountDisplay = document.getElementById('newsCountDisplay');
+        const testimonialsCount = document.getElementById('testimonialsCount');
+        const resetNewsFormBtn = document.getElementById('resetNewsForm');
+        const resetTestimonialFormBtn = document.getElementById('resetTestimonialForm');
+        const footerAdminLink = document.getElementById('footerAdminLink');
+        const siteLogo = document.getElementById('siteLogo');
+        const footerLogo = document.getElementById('footerLogo');
+        const logoFileInput = document.getElementById('logoFile');
+        const logoPreview = document.getElementById('logoPreview');
+        const saveLogoBtn = document.getElementById('saveLogo');
+        const resetLogoBtn = document.getElementById('resetLogo');
+        const newsImageFile = document.getElementById('newsImageFile');
+        const newsImagePreview = document.getElementById('newsImagePreview');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const navLinks = document.querySelectorAll('.nav-menu a, .mobile-menu a');
+        const membersCount = document.getElementById('membersCount');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const adminTabContents = document.querySelectorAll('.admin-tab-content');
+
+        // Admin access code
+        const ADMIN_CODE = "01";
+        let isAdminLoggedIn = false;
+        let newsImageData = null;
+        let logoImageData = null;
+
+        // Initialize the page
+        function initPage() {
+            // Check if admin is already logged in from sessionStorage
+            const savedAdminState = sessionStorage.getItem('cryptoJetAdmin');
+            if (savedAdminState === 'true') {
+                isAdminLoggedIn = true;
+            }
+
+            // Load news from localStorage or use default data
+            const savedNews = localStorage.getItem('cryptoJetNews');
+            if (savedNews) {
+                try {
+                    newsData = JSON.parse(savedNews);
+                } catch (e) {
+                    console.error("Error parsing news data:", e);
+                    // Keep default news data
+                }
+            }
+
+            // Load testimonials from localStorage or use default data
+            const savedTestimonials = localStorage.getItem('cryptoJetTestimonials');
+            if (savedTestimonials) {
+                try {
+                    testimonialsData = JSON.parse(savedTestimonials);
+                } catch (e) {
+                    console.error("Error parsing testimonials data:", e);
+                    // Keep default testimonials data
+                }
+            }
+
+            // Load logo from localStorage
+            const savedLogo = localStorage.getItem('cryptoJetLogo');
+            if (savedLogo) {
+                siteLogo.src = savedLogo;
+                footerLogo.src = savedLogo;
+                logoPreview.src = savedLogo;
+            } else {
+                siteLogo.src = defaultLogo;
+                footerLogo.src = defaultLogo;
+                logoPreview.src = defaultLogo;
+            }
+
+            // Render news on the main page
+            renderNews();
+
+            // Render testimonials on the main page
+            renderTestimonials();
+
+            // Update news count
+            updateNewsCount();
+
+            // Update testimonials count
+            updateTestimonialsCount();
+            
+            // Setup event listeners for file inputs
+            setupFileInputs();
+            
+            // Initialize mobile menu
+            initMobileMenu();
+            
+            // Initialize smooth scrolling
+            initSmoothScrolling();
+            
+            // Initialize active nav links
+            initActiveNavLinks();
+            
+            // Setup theme toggle
+            setupThemeToggle();
+
+            // Setup admin tabs
+            setupAdminTabs();
+        }
+
+        // Setup theme toggle
+        function setupThemeToggle() {
+            // Check for saved theme preference or default to dark
+            const savedTheme = localStorage.getItem('cryptoJetTheme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+            
+            // Desktop theme toggle
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-mode');
+                
+                if (document.body.classList.contains('light-mode')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('cryptoJetTheme', 'light');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('cryptoJetTheme', 'dark');
+                }
+            });
+            
+            // Mobile theme toggle
+            if (mobileThemeToggle) {
+                mobileThemeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('light-mode');
+                    
+                    if (document.body.classList.contains('light-mode')) {
+                        localStorage.setItem('cryptoJetTheme', 'light');
+                    } else {
+                        localStorage.setItem('cryptoJetTheme', 'dark');
+                    }
+                    
+                    // Close mobile menu after toggle
+                    mobileMenu.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            }
+        }
+
+        // Setup admin tabs
+        function setupAdminTabs() {
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    adminTabs.forEach(t => t.classList.remove('active'));
+                    adminTabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId + 'Tab').classList.add('active');
+                });
+            });
+        }
+
+        // Setup file input event listeners
+        function setupFileInputs() {
+            // News image file input
+            if (newsImageFile) {
+                newsImageFile.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                            showNotification("Ukuran file terlalu besar. Maksimal 2MB.", "error");
+                            newsImageFile.value = "";
+                            return;
+                        }
+                        
+                        if (!file.type.match('image.*')) {
+                            showNotification("File harus berupa gambar (JPG, PNG, GIF)", "error");
+                            newsImageFile.value = "";
+                            return;
+                        }
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            newsImageData = event.target.result;
+                            // Show preview
+                            newsImagePreview.innerHTML = `<img src="${newsImageData}" alt="Preview" class="file-preview">`;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+            
+            // Logo file input
+            if (logoFileInput) {
+                logoFileInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                            showNotification("Ukuran file terlalu besar. Maksimal 2MB.", "error");
+                            logoFileInput.value = "";
+                            return;
+                        }
+                        
+                        if (!file.type.match('image.*')) {
+                            showNotification("File harus berupa gambar (JPG, PNG, SVG)", "error");
+                            logoFileInput.value = "";
+                            return;
+                        }
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            logoImageData = event.target.result;
+                            // Show preview
+                            logoPreview.src = logoImageData;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        }
+
+        // Initialize mobile menu
+        function initMobileMenu() {
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('active');
+                    mobileMenuBtn.innerHTML = mobileMenu.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+                
+                // Close mobile menu when clicking a link
+                document.querySelectorAll('.mobile-menu a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+                
+                // Close mobile menu when clicking admin button
+                if (mobileAdminBtn) {
+                    mobileAdminBtn.addEventListener('click', () => {
+                        mobileMenu.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        openAdminLogin();
+                    });
+                }
+            }
+        }
+
+        // Initialize smooth scrolling
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize active nav links
+        function initActiveNavLinks() {
+            // Set initial active link
+            setActiveNavLink();
+            
+            // Update active link on scroll
+            window.addEventListener('scroll', setActiveNavLink);
+        }
+
+        // Set active nav link based on scroll position
+        function setActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const scrollPos = window.pageYOffset + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Render news on the main page
+        function renderNews() {
+            if (!newsList) return;
+
+            // Clear existing news
+            newsList.innerHTML = '';
+
+            // Check if there are news
+            if (newsData.length === 0) {
+                newsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-newspaper"></i>
+                        <h3>Belum ada berita</h3>
+                        <p>Berita akan segera ditambahkan oleh admin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort news by ID (newest first)
+            const sortedNews = [...newsData].sort((a, b) => b.id - a.id);
+
+            // Create news items
+            sortedNews.forEach(news => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'news-item';
+                newsItem.innerHTML = `
+                    ${news.image ? `<img src="${news.image}" alt="${news.title}" class="news-image" onerror="this.style.display='none'">` : ''}
+                    <div class="news-date">
+                        <span>${news.date}</span>
+                        <span class="news-author">${news.author}</span>
+                    </div>
+                    <h4>${news.title}</h4>
+                    <p class="news-summary">${news.summary}</p>
+                `;
+                newsList.appendChild(newsItem);
+            });
+        }
+
+        // Render testimonials on the main page
+        function renderTestimonials() {
+            if (!testimonialSlider) return;
+
+            // Clear existing testimonials
+            testimonialSlider.innerHTML = '';
+
+            // Check if there are testimonials
+            if (testimonialsData.length === 0) {
+                testimonialSlider.innerHTML = `
+                    <div class="empty-state" style="padding: 20px; width: 100%;">
+                        <i class="fas fa-comments"></i>
+                        <h3>Belum ada testimoni</h3>
+                        <p>Testimoni akan segera ditambahkan oleh admin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Create testimonial cards
+            testimonialsData.forEach(testimonial => {
+                // Create avatar based on first letter of name
+                const firstLetter = testimonial.name.charAt(0).toUpperCase();
+                const avatarColors = ['#00d09c', '#1a73e8', '#ff6b35', '#6b46c1', '#f59e0b'];
+                const colorIndex = testimonial.id % avatarColors.length;
+                const avatarColor = avatarColors[colorIndex];
+                
+                const testimonialCard = document.createElement('div');
+                testimonialCard.className = 'testimonial-card';
+                testimonialCard.innerHTML = `
+                    <p class="testimonial-text">"${testimonial.text}"</p>
+                    <div class="testimonial-author">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background-color: ${avatarColor}; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; border: 2px solid var(--primary);">
+                            ${firstLetter}
+                        </div>
+                        <div>
+                            <div class="testimonial-name">${testimonial.name}</div>
+                            <div class="testimonial-role">${testimonial.role}, Anggota sejak 2025</div>
+                        </div>
+                    </div>
+                `;
+                testimonialSlider.appendChild(testimonialCard);
+            });
+        }
+
+        // Render news in admin panel
+        function renderAdminNews() {
+            if (!adminNewsList) return;
+
+            // Clear existing news
+            adminNewsList.innerHTML = '';
+
+            if (newsData.length === 0) {
+                adminNewsList.innerHTML = '<div class="empty-state"><i class="fas fa-newspaper"></i><h3>Tidak ada berita yang dipublikasikan.</h3></div>';
+                return;
+            }
+
+            // Sort news by ID (newest first)
+            const sortedNews = [...newsData].sort((a, b) => b.id - a.id);
+
+            // Create admin news items
+            sortedNews.forEach(news => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'admin-news-item';
+                newsItem.innerHTML = `
+                    <div class="admin-news-header">
+                        <h4>${news.title}</h4>
+                        <div class="admin-news-actions">
+                            <button class="admin-action-btn btn-danger" onclick="deleteNews(${news.id})">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                    <div class="news-date">
+                        <span>${news.date}</span>
+                        <span class="news-author">${news.author}</span>
+                    </div>
+                    <p>${news.summary}</p>
+                    ${news.image ? `<img src="${news.image}" alt="Preview" class="news-preview-image" onerror="this.style.display='none'">` : ''}
+                `;
+                adminNewsList.appendChild(newsItem);
+            });
+        }
+
+        // Render testimonials in admin panel
+        function renderAdminTestimonials() {
+            if (!adminTestimonialsList) return;
+
+            // Clear existing testimonials
+            adminTestimonialsList.innerHTML = '';
+
+            if (testimonialsData.length === 0) {
+                adminTestimonialsList.innerHTML = '<div class="empty-state"><i class="fas fa-comments"></i><h3>Tidak ada testimoni yang dipublikasikan.</h3></div>';
+                return;
+            }
+
+            // Sort testimonials by ID (newest first)
+            const sortedTestimonials = [...testimonialsData].sort((a, b) => b.id - a.id);
+
+            // Create admin testimonial items
+            sortedTestimonials.forEach(testimonial => {
+                const testimonialItem = document.createElement('div');
+                testimonialItem.className = 'admin-testimonial-item';
+                testimonialItem.innerHTML = `
+                    <div class="admin-testimonial-header">
+                        <h4>${testimonial.name} - ${testimonial.role}</h4>
+                        <div class="admin-testimonial-actions">
+                            <button class="admin-action-btn btn-danger" onclick="deleteTestimonial(${testimonial.id})">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                    <p>"${testimonial.text}"</p>
+                `;
+                adminTestimonialsList.appendChild(testimonialItem);
+            });
+        }
+
+        // Update news count
+        function updateNewsCount() {
+            if (newsCount) {
+                newsCount.textContent = `Total berita: ${newsData.length}`;
+            }
+            if (newsCountDisplay) {
+                newsCountDisplay.textContent = `${newsData.length}+`;
+            }
+        }
+
+        // Update testimonials count
+        function updateTestimonialsCount() {
+            if (testimonialsCount) {
+                testimonialsCount.textContent = `Total testimoni: ${testimonialsData.length}`;
+            }
+        }
+
+        // Add new news
+        function addNews(title, image, summary) {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', options);
+            const timeString = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            
+            const newNews = {
+                id: newsData.length > 0 ? Math.max(...newsData.map(n => n.id)) + 1 : 1,
+                title: title,
+                date: `${dateString} • ${timeString} WIB`,
+                summary: summary,
+                image: image || '',
+                author: "Crypto Jet ID"
+            };
+
+            newsData.unshift(newNews);
+            localStorage.setItem('cryptoJetNews', JSON.stringify(newsData));
+            
+            renderNews();
+            renderAdminNews();
+            updateNewsCount();
+            
+            // Reset form
+            newsForm.reset();
+            newsImageData = null;
+            newsImagePreview.innerHTML = '';
+            
+            // Show success notification
+            showNotification('Berita berhasil ditambahkan!');
+        }
+
+        // Add new testimonial
+        function addTestimonial(name, role, text) {
+            const newTestimonial = {
+                id: testimonialsData.length > 0 ? Math.max(...testimonialsData.map(t => t.id)) + 1 : 1,
+                name: name,
+                role: role,
+                text: text
+            };
+
+            testimonialsData.unshift(newTestimonial);
+            localStorage.setItem('cryptoJetTestimonials', JSON.stringify(testimonialsData));
+            
+            renderTestimonials();
+            renderAdminTestimonials();
+            updateTestimonialsCount();
+            
+            // Reset form
+            testimonialForm.reset();
+            
+            // Show success notification
+            showNotification('Testimoni berhasil ditambahkan!');
+        }
+
+        // Delete news
+        function deleteNews(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus berita ini?')) {
+                const index = newsData.findIndex(news => news.id === id);
+                if (index !== -1) {
+                    newsData.splice(index, 1);
+                    localStorage.setItem('cryptoJetNews', JSON.stringify(newsData));
+                    
+                    renderNews();
+                    renderAdminNews();
+                    updateNewsCount();
+                    
+                    showNotification('Berita berhasil dihapus!');
+                }
+            }
+        }
+
+        // Delete testimonial
+        function deleteTestimonial(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus testimoni ini?')) {
+                const index = testimonialsData.findIndex(testimonial => testimonial.id === id);
+                if (index !== -1) {
+                    testimonialsData.splice(index, 1);
+                    localStorage.setItem('cryptoJetTestimonials', JSON.stringify(testimonialsData));
+                    
+                    renderTestimonials();
+                    renderAdminTestimonials();
+                    updateTestimonialsCount();
+                    
+                    showNotification('Testimoni berhasil dihapus!');
+                }
+            }
+        }
+
+        // Update logo
+        function updateLogo(imageData) {
+            if (imageData) {
+                siteLogo.src = imageData;
+                footerLogo.src = imageData;
+                logoPreview.src = imageData;
+                localStorage.setItem('cryptoJetLogo', imageData);
+                showNotification('Logo berhasil diperbarui!');
+            } else {
+                // Reset to default
+                siteLogo.src = defaultLogo;
+                footerLogo.src = defaultLogo;
+                logoPreview.src = defaultLogo;
+                localStorage.removeItem('cryptoJetLogo');
+                showNotification('Logo berhasil direset ke default!');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = "success") {
+            notificationMessage.textContent = message;
+            notification.className = `notification ${type}`;
+            
+            if (type === "success") {
+                notification.innerHTML = `<i class="fas fa-check-circle"></i> <span id="notificationMessage">${message}</span>`;
+            } else if (type === "error") {
+                notification.innerHTML = `<i class="fas fa-exclamation-circle"></i> <span id="notificationMessage">${message}</span>`;
+            } else if (type === "warning") {
+                notification.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <span id="notificationMessage">${message}</span>`;
+            }
+            
+            notification.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open admin login modal
+        function openAdminLogin() {
+            adminLogin.classList.add('active');
+            adminCodeInput.focus();
+        }
+
+        // Event Listeners
+        // Admin login
+        loginBtn.addEventListener('click', () => {
+            const code = adminCodeInput.value;
+            if (code === ADMIN_CODE) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('cryptoJetAdmin', 'true');
+                adminLogin.classList.remove('active');
+                adminPanel.classList.add('active');
+                renderAdminNews();
+                renderAdminTestimonials();
+                showNotification('Login admin berhasil!');
+            } else {
+                loginError.style.display = 'block';
+                adminCodeInput.value = '';
+                setTimeout(() => {
+                    loginError.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Admin access button (desktop)
+        adminAccessBtn.addEventListener('click', () => {
+            if (isAdminLoggedIn) {
+                adminPanel.classList.add('active');
+                renderAdminNews();
+                renderAdminTestimonials();
+            } else {
+                openAdminLogin();
+            }
+        });
+
+        // Admin access button (mobile)
+        if (mobileAdminBtn) {
+            mobileAdminBtn.addEventListener('click', () => {
+                if (isAdminLoggedIn) {
+                    adminPanel.classList.add('active');
+                    renderAdminNews();
+                    renderAdminTestimonials();
+                } else {
+                    openAdminLogin();
+                }
+            });
+        }
+
+        // Admin link in footer
+        if (footerAdminLink) {
+            footerAdminLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (isAdminLoggedIn) {
+                    adminPanel.classList.add('active');
+                    renderAdminNews();
+                    renderAdminTestimonials();
+                } else {
+                    openAdminLogin();
+                }
+            });
+        }
+
+        // Close admin panel
+        adminClose.addEventListener('click', () => {
+            adminPanel.classList.remove('active');
+        });
+
+        // News form submission
+        newsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('newsTitle').value;
+            const summary = document.getElementById('newsSummary').value;
+            
+            if (title && summary) {
+                addNews(title, newsImageData, summary);
+            } else {
+                showNotification("Judul dan ringkasan berita harus diisi!", "warning");
+            }
+        });
+
+        // Testimonial form submission
+        testimonialForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('testimonialName').value;
+            const role = document.getElementById('testimonialRole').value;
+            const text = document.getElementById('testimonialText').value;
+            
+            if (name && role && text) {
+                addTestimonial(name, role, text);
+            } else {
+                showNotification("Semua field testimoni harus diisi!", "warning");
+            }
+        });
+
+        // Reset news form
+        resetNewsFormBtn.addEventListener('click', () => {
+            newsForm.reset();
+            newsImageData = null;
+            newsImagePreview.innerHTML = '';
+            showNotification("Form berita berhasil direset", "warning");
+        });
+
+        // Reset testimonial form
+        resetTestimonialFormBtn.addEventListener('click', () => {
+            testimonialForm.reset();
+            showNotification("Form testimoni berhasil direset", "warning");
+        });
+
+        // Save logo
+        saveLogoBtn.addEventListener('click', () => {
+            if (logoImageData) {
+                updateLogo(logoImageData);
+                logoFileInput.value = '';
+                logoImageData = null;
+            } else {
+                showNotification("Pilih file logo terlebih dahulu!", "warning");
+            }
+        });
+
+        // Reset logo
+        resetLogoBtn.addEventListener('click', () => {
+            if (confirm('Reset logo ke default?')) {
+                updateLogo('');
+                logoFileInput.value = '';
+                logoImageData = null;
+            }
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Set initial state for fade elements
+        fadeElements.forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        // Check on scroll and on load
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+        fadeInOnScroll(); // Initial check
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', initPage);
+
+        // Also allow Enter key for admin login
+        adminCodeInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+
+        // Close admin panel when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === adminPanel) {
+                adminPanel.classList.remove('active');
+            }
+            if (e.target === adminLogin) {
+                adminLogin.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
